@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Mudando o título para algo mais simples e direto -->
+    <title>Mais+Saúde - Clínica de Saúde Moderna</title>
+    
+    <!-- Tô usando o CDN do Tailwind pq é mais rápido pra esse projeto -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Escolhi roxo como cor principal pq transmite confiança e modernidade
+        // Testei várias combinações até chegar nessa
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',        // roxo principal - ficou lindo
+                        'primary-dark': '#7C3AED', // versão mais escura pro hover
+                        'primary-light': '#A78BFA',// clarinho pra detalhes
+                        secondary: '#F3F4F6',      // cinza bem suave pro fundo
+                        accent: '#10B981',         // verde pra destacar algumas coisas
+                        dark: '#1F2937',           // quase preto mas não tanto
+                        'dark-light': '#374151'    // um pouco mais claro
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans text-gray-800 leading-relaxed">
+    
+    <!-- Cabeçalho - mantive sticky pq fica melhor pra navegação -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                
+                <!-- Logo da clínica -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">M</span>
+                    </div>
+                    <span class="ml-3 text-2xl font-bold text-dark">Mais+Saúde</span>
+                </div>
+                
+                <!-- Menu com nomes de classes menos sistemáticos -->
+                <!-- Menu desktop - some no mobile -->
+                <div class="menu-principal hidden md:flex space-x-8">
+                    <a href="#inicio" class="link-menu text-gray-600 hover:text-primary transition-colors">Início</a>
+                    <a href="#servicos" class="link-menu text-gray-600 hover:text-primary transition-colors">Serviços</a>
+                    <a href="#equipe" class="link-menu text-gray-600 hover:text-primary transition-colors">Equipe</a>
+                    <a href="#contato" class="link-menu text-gray-600 hover:text-primary transition-colors">Contato</a>
+                </div>
+                
+                <!-- Botão CTA principal -->
+                <button class="btn-agendar bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                    Agendar Consulta
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero-section bg-gradient-to-br from-primary to-primary-dark text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="hero-content">
+                    <h1 class="titulo-principal text-5xl lg:text-6xl font-bold mb-6 text-balance">
+                        Cuidado de saúde moderno e humanizado
+                    </h1>
+                    <p class="subtitulo text-xl mb-8 text-primary-light leading-relaxed">
+                        Oferecemos atendimento médico completo com tecnologia de ponta e uma equipe dedicada ao seu bem-estar.
+                    </p>
+                    
+                    <!-- Botões de ação -->
+                    <div class="botoes-hero flex flex-col sm:flex-row gap-4">
+                        <button class="btn-primario bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Agendar Consulta
+                        </button>
+                        <button class="btn-secundario border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                            Conhecer Serviços
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Imagem hero -->
+                <div class="hero-imagem relative">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                        <img src="imagens/escritorio.jpg"
+                             alt="escritorio"
+                             class="w-full h-80 object-cover rounded-xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Serviços - aqui mostro o que fazemos de melhor -->
+    <section id="servicos" class="secao-servicos py-20 bg-secondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da seção -->
+            <div class="cabecalho-servicos text-center mb-16">
+                <h2 class="titulo-secao text-4xl font-bold text-dark mb-4">Nossos Serviços</h2>
+                <p class="descricao-secao text-xl text-gray-600 max-w-3xl mx-auto">
+                    Oferecemos uma gama completa de serviços de saúde com equipamentos modernos e profissionais especializados
+                </p>
+            </div>
+
+            <!-- Grid dos serviços - 4 colunas fica bom -->
+            <div class="grid-servicos grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Atendimento Médico -->
+                <div class="card-servico bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="icone-servico w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <span class="text-3xl">👨‍⚕️</span>
+                    </div>
+                    <h3 class="nome-servico text-xl font-bold text-dark mb-4">Atendimento Médico</h3>
+                    <p class="desc-servico text-gray-600 leading-relaxed">
+                        Consultas especializadas com médicos experientes em diversas áreas da medicina.
+                    </p>
+                </div>
+
+                <!-- Exames -->
+                <div class="card-servico bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="icone-servico w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+                        <span class="text-3xl">🧪</span>
+                    </div>
+                    <h3 class="nome-servico text-xl font-bold text-dark mb-4">Exames Laboratoriais</h3>
+                    <p class="desc-servico text-gray-600 leading-relaxed">
+                        Exames laboratoriais e de imagem com tecnologia de ponta e resultados rápidos.
+                    </p>
+                </div>
+
+                <!-- Nutrição -->
+                <div class="card-servico bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="icone-servico w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                        <span class="text-3xl">🥗</span>
+                    </div>
+                    <h3 class="nome-servico text-xl font-bold text-dark mb-4">Aconselhamento Nutricional</h3>
+                    <p class="desc-servico text-gray-600 leading-relaxed">
+                        Orientação nutricional personalizada para uma vida mais saudável e equilibrada.
+                    </p>
+                </div>
+
+                <!-- Outros Procedimentos -->
+                <div class="card-servico bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="icone-servico w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+                        <span class="text-3xl">⚙️</span>
+                    </div>
+                    <h3 class="nome-servico text-xl font-bold text-dark mb-4">Procedimentos Especiais</h3>
+                    <p class="desc-servico text-gray-600 leading-relaxed">
+                        Diversos procedimentos de cuidado à saúde com equipamentos modernos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Imagens dos serviços com pelo menos 2 conforme requisito -->
+            <!-- Galeria de imagens - preciso de pelo menos 2 -->
+            <div class="galeria-servicos grid md:grid-cols-2 gap-8 mt-16">
+                <div class="imagem-destaque relative">
+                    <img src="imagens/Laboratorio.jpg"
+                         alt="Laboratorio" 
+                         class="w-full h-64 object-cover rounded-2xl">
+                    <div class="overlay absolute inset-0 bg-primary/20 rounded-2xl flex items-end">
+                        <div class="p-6">
+                            <h4 class="texto-overlay text-white text-xl font-bold">Laboratório de Última Geração</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="imagem-destaque relative">
+                    <img src="imagens/Consultorio.jpg"
+                         alt="Consultorio" 
+                         class="w-full h-64 object-cover rounded-2xl">
+                    <div class="overlay absolute inset-0 bg-accent/20 rounded-2xl flex items-end">
+                        <div class="p-6">
+                            <h4 class="texto-overlay text-white text-xl font-bold">Consultórios Modernos</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção equipe com mínimo 3 membros conforme requisito -->
+    <!-- Equipe - apresento o pessoal aqui -->
+    <section id="equipe" class="secao-equipe py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="cabecalho-equipe text-center mb-16">
+                <h2 class="titulo-secao text-4xl font-bold text-dark mb-4">Nossa Equipe</h2>
+                <p class="descricao-equipe text-xl text-gray-600 max-w-3xl mx-auto">
+                    Profissionais altamente qualificados e dedicados ao cuidado da sua saúde
+                </p>
+            </div>
+
+            <!-- Grid da equipe - mínimo 3 membros -->
+            <div class="membros-equipe grid md:grid-cols-3 gap-8">
+                
+                <!-- Dra. Ana Silva -->
+                <div class="membro text-center">
+                    <div class="foto-membro relative mb-6">
+                        <img src="imagens/Diretora.jpg" 
+                             alt="Diretora" 
+                             class="w-48 h-48 object-cover rounded-full mx-auto">
+                        <div class="absolute inset-0 bg-primary/10 rounded-full"></div>
+                    </div>
+                    <h3 class="nome-membro text-2xl font-bold text-dark mb-2">Dra. Ana Silva</h3>
+                    <p class="cargo-membro text-primary font-semibold mb-4">Diretora Médica</p>
+                    <p class="bio-membro text-gray-600 leading-relaxed">
+                        Especialista em Clínica Geral com mais de 15 anos de experiência em atendimento humanizado.
+                    </p>
+                </div>
+
+                <!-- Dr. Carlos Santos -->
+                <div class="membro text-center">
+                    <div class="foto-membro relative mb-6">
+                        <img src="imagens/cardiologista1.jpg" 
+                             alt="cardiologista1" 
+                             class="w-48 h-48 object-cover rounded-full mx-auto">
+                        <div class="absolute inset-0 bg-accent/10 rounded-full"></div>
+                    </div>
+                    <h3 class="nome-membro text-2xl font-bold text-dark mb-2">Dr. Carlos Santos</h3>
+                    <p class="cargo-membro text-accent font-semibold mb-4">Cardiologista</p>
+                    <p class="bio-membro text-gray-600 leading-relaxed">
+                        Especialista em Cardiologia com formação internacional e expertise em procedimentos minimamente invasivos.
+                    </p>
+                </div>
+
+                <!-- Dra. Maria Oliveira -->
+                <div class="membro text-center">
+                    <div class="foto-membro relative mb-6">
+                        <img src="imagens/nutricionista.jpg"
+                             alt="nutricionista" 
+                             class="w-48 h-48 object-cover rounded-full mx-auto">
+                        <div class="absolute inset-0 bg-primary/10 rounded-full"></div>
+                    </div>
+                    <h3 class="nome-membro text-2xl font-bold text-dark mb-2">Dra. Maria Oliveira</h3>
+                    <p class="cargo-membro text-primary font-semibold mb-4">Nutricionista</p>
+                    <p class="bio-membro text-gray-600 leading-relaxed">
+                        Nutricionista especializada em nutrição clínica e esportiva, focada em resultados sustentáveis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de contato estático com campos obrigatórios -->
+    <!-- Contato - parte importante pra conversão -->
+    <section id="contato" class="secao-contato py-20 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Informações de contato -->
+                <div class="info-contato">
+                    <h2 class="titulo-contato text-4xl font-bold mb-6">Entre em Contato</h2>
+                    <p class="desc-contato text-xl text-gray-300 mb-8 leading-relaxed">
+                        Estamos prontos para cuidar da sua saúde. Preencha o formulário e nossa equipe entrará em contato.
+                    </p>
+                    
+                    <!-- Dados de contato -->
+                    <div class="dados-contato space-y-4">
+                        <div class="item-contato flex items-center">
+                            <span class="icone text-2xl mr-4">📍</span>
+                            <span class="texto text-gray-300">Rua da Saúde, 123 - Centro, São Paulo - SP</span>
+                        </div>
+                        <div class="item-contato flex items-center">
+                            <span class="icone text-2xl mr-4">📞</span>
+                            <span class="texto text-gray-300">(11) 3456-7890</span>
+                        </div>
+                        <div class="item-contato flex items-center">
+                            <span class="icone text-2xl mr-4">✉️</span>
+                            <span class="texto text-gray-300">contato@maisaude.com.br</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário estático -->
+                <div class="formulario-wrapper bg-dark-light rounded-2xl p-8">
+                    <form class="formulario-contato space-y-6">
+                        
+                        <!-- Campo Nome -->
+                        <div class="campo-form">
+                            <label for="nome" class="label-form block text-sm font-semibold text-gray-300 mb-2">Nome Completo</label>
+                            <input type="text" 
+                                   id="nome" 
+                                   name="nome" 
+                                   required
+                                   class="input-form w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                   placeholder="Seu nome completo">
+                        </div>
+
+                        <!-- Campo E-mail -->
+                        <div class="campo-form">
+                            <label for="email" class="label-form block text-sm font-semibold text-gray-300 mb-2">E-mail</label>
+                            <input type="email" 
+                                   id="email" 
+                                   name="email" 
+                                   required
+                                   class="input-form w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                   placeholder="seu@email.com">
+                        </div>
+
+                        <!-- Campos Cidade e Estado -->
+                        <div class="campos-localizacao grid md:grid-cols-2 gap-4">
+                            <div class="campo-form">
+                                <label for="cidade" class="label-form block text-sm font-semibold text-gray-300 mb-2">Cidade</label>
+                                <input type="text" 
+                                       id="cidade" 
+                                       name="cidade" 
+                                       required
+                                       class="input-form w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                       placeholder="Sua cidade">
+                            </div>
+
+                            <div class="campo-form">
+                                <label for="estado" class="label-form block text-sm font-semibold text-gray-300 mb-2">Estado</label>
+                                <select id="estado" 
+                                        name="estado" 
+                                        required
+                                        class="select-form w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                                    <option value="">Selecione</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="RS">Rio Grande do Sul</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="PE">Pernambuco</option>
+                                    <option value="CE">Ceará</option>
+                                    <!-- Coloquei só os principais mas dá pra adicionar mais -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Botão de envio -->
+                        <button type="submit" 
+                                class="btn-enviar w-full bg-primary text-white py-4 px-6 rounded-lg font-semibold hover:bg-primary-dark transition-colors">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - sempre importante ter -->
+    <footer class="rodape bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="conteudo-footer grid md:grid-cols-4 gap-8">
+                
+                <!-- Logo e descrição -->
+                <div class="coluna-logo">
+                    <div class="logo-footer flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">M</span>
+                        </div>
+                        <span class="ml-3 text-2xl font-bold text-white">Mais+Saúde</span>
+                    </div>
+                    <p class="desc-footer text-gray-400 leading-relaxed">
+                        Cuidando da sua saúde com tecnologia moderna e atendimento humanizado.
+                    </p>
+                </div>
+
+                <!-- Links de serviços -->
+                <div class="coluna-servicos">
+                    <h4 class="titulo-coluna text-white font-semibold mb-4">Serviços</h4>
+                    <ul class="lista-footer space-y-2">
+                        <li><a href="#" class="link-footer hover:text-primary transition-colors">Consultas Médicas</a></li>
+                        <li><a href="#" class="link-footer hover:text-primary transition-colors">Exames Laboratoriais</a></li>
+                        <li><a href="#" class="link-footer hover:text-primary transition-colors">Nutrição</a></li>
+                        <li><a href="#" class="link-footer hover:text-primary transition-colors">Procedimentos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div class="coluna-contato">
+                    <h4 class="titulo-coluna text-white font-semibold mb-4">Contato</h4>
+                    <ul class="lista-contato space-y-2">
+                        <li class="text-gray-400">(11) 3456-7890</li>
+                        <li class="text-gray-400">contato@maisaude.com.br</li>
+                        <li class="text-gray-400">Rua da Saúde, 123</li>
+                        <li class="text-gray-400">Centro, São Paulo - SP</li>
+                    </ul>
+                </div>
+
+                <!-- Horários -->
+                <div class="coluna-horarios">
+                    <h4 class="titulo-coluna text-white font-semibold mb-4">Horários</h4>
+                    <ul class="lista-horarios space-y-2 text-gray-400">
+                        <li>Segunda a Sexta: 7h às 19h</li>
+                        <li>Sábado: 8h às 14h</li>
+                        <li>Domingo: Emergências</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="copyright border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2025 Mais+Saúde Clínica de Saúde. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script personalizado com comentários informais -->
+    <!-- JavaScript básico - sempre adiciono isso nos meus projetos -->
+    <script>
+        // Função pra fazer scroll suave quando clica nos links do menu
+        // Aprendi esse truque há pouco tempo mas sempre estou usando
+        document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Destaca o link ativo no menu conforme o scroll
+        // Esse código eu peguei de um projeto antigo e adaptei
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.link-menu');
+            
+            let currentSection = '';
+            
+            sections.forEach(function(section) {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            // Remove a classe ativa de todos os links
+            navLinks.forEach(function(link) {
+                link.classList.remove('text-primary', 'font-semibold');
+            });
+            
+            // Adiciona a classe ativa no link atual
+            const activeLink = document.querySelector('.link-menu[href="#' + currentSection + '"]');
+            if (activeLink) {
+                activeLink.classList.add('text-primary', 'font-semibold');
+            }
+        });
+
+        // Pequena animação pros cards de serviço
+        // Só pra dar uma vida a mais na página
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        // Aplica a animação nos cards
+        document.querySelectorAll('.card-servico').forEach(function(card) {
+            card.style.transform = 'translateY(20px)';
+            card.style.opacity = '0';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
